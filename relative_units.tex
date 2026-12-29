@@ -1,0 +1,802 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\date{29 December 2026}
+\author{Pengcheng Chen}
+\title{Relative units of normalized polynomial base changes}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a finite cover of the complex line split completely at infinity.
+Polynomial base change preserves the units of the pullback order.
+After normalization the units modulo the old normalized units form
+a cyclic group whose order divides the degree of the substitution.
+We characterize each divisor of this order by an outer power and a
+principal divisor condition, or an outer Chebyshev polynomial and a
+quadratic subfield condition. For a fixed cover, the possible orders
+are unbounded precisely when the lower field contains a quadratic
+extension branched at two finite values. We compute the order of the
+difference of the points at infinity after normalizing a nodal quadratic
+pullback. For two families of cubic orders the full quotient of
+normalized units by order units is cyclic of order eight and two,
+respectively, under every nonconstant polynomial substitution.
+\end{abstract}
+
+\noindent\textit{Keywords.} Function fields, units, normalization,
+polynomial decomposition, polynomial Pell equations.
+
+\section{The two unit quotients}
+
+Consider $Y^2=S^2-1$. The unit $S+Y$ generates the units modulo
+constants. Under $S=2T^2-1$ the pullback acquires a node. On its
+normalization $W=Y/(2T)$ satisfies $W^2=T^2-1$ and
+$S+Y=(T+W)^2$. The new square root separates the two branches at
+the node. This raises a question for arbitrary finite covers. Which
+polynomial substitutions introduce units on the normalization, and
+how large can the resulting group be?
+
+Let $k=\C(S)$ and let $K/k$ be a field extension of degree $d\ge2$.
+On the smooth projective curve $X$ of $K$, suppose that $S$ has
+$d$ distinct simple poles $P_1,\ldots,P_d$. Write $X^\circ$ for their
+complement. Let $A_0\subset K$ be a $\C[S]$-order, finite over
+$\C[S]$ with fraction field $K$, and let $B_0$ be its integral
+closure. Thus $B_0=\mathcal O(X^\circ)$. Set
+\[
+ S=P(T),\qquad m=\deg P\ge1,\qquad E=\C(T),\qquad F=KE
+\]
+in a common algebraic closure of $k$. Put
+$A=A_0\otimes_{\C[S]}\C[T]$, and let $B$ be the integral closure
+of $\C[T]$ in $F$. Write $\operatorname{div}_{\rm fin}$ for restriction
+of a divisor to $X^\circ$. We use the convention
+\[
+ T_q((u+u^{-1})/2)=(u^q+u^{-q})/2,\qquad U_{q-1}=T'_q/q .
+\]
+
+\begin{theorem}\label{main}
+The natural map $A\to F$ is injective. We have $A^\times=A_0^\times$ and an exact sequence
+\begin{equation}\label{seq}
+ 1\longrightarrow B_0^\times/A_0^\times
+ \longrightarrow B^\times/A^\times
+ \longrightarrow U=B^\times/B_0^\times\longrightarrow1 .
+\end{equation}
+The group $U$ is cyclic of order $h\mid m$. For an integer $q>1$,
+$q\mid h$ if and only if one of the following holds, with
+$a,b\in\C$, $c\in\C^\times$ and $Z\in\C[T]$.
+\begin{enumerate}
+\item[\rm (P)] $P-a=c Z^q$ and for some $g\in K^\times$,
+$\operatorname{div}_{\rm fin}(S-a)=q\operatorname{div}_{\rm fin}(g)$.
+Then $q\mid d$.
+\item[\rm (C)] $q\ge3$, $P=b+cT_q(Z)$ and $s^2-1$ is a square in $K$,
+where $s=(S-b)/c$. Then $2\mid d$.
+\end{enumerate}
+\end{theorem}
+Thus the old normalization index, if finite, is multiplied by $h$.
+The criterion for $h$ itself requires no finiteness assumption on
+that index. Neither $E/k$ nor $K/k$ is required to be Galois.
+Section~\ref{sec:proof} descends a cyclic intermediate extension of
+$F/K$ to an outer factor of $P$. Section~\ref{sec:range} determines
+the possible orders for fixed $K/k$. Section~\ref{sec:node} treats
+quadratic covers. Theorem~\ref{cubics} computes the middle group in
+\eqref{seq} for two families in which the right-hand group vanishes.
+
+\paragraph{Relation to earlier results.}
+Koll\'ar's theorem on affine lines on Pell surfaces
+\cite[Theorem 2 and paragraph 31]{Ko} treats polynomial substitution
+in the quadratic order. His fundamental-index criterion and
+surjectivity for the original fiber product
+\cite[Lemma 35, Theorem 36 and Proposition 37]{Ko} also give a
+topological route to the order assertion below. Normalization may
+separate branches, as in the opening example and \cite[(28.5)]{Ko}.
+
+For squarefree $D$ of degree $2d_0$, Barroero, Capuano and Zannier
+\cite[Theorems 1.4 and 6.2]{BCZ} test whether a given solution
+$A_1^2-DB_1^2=1$, $\deg A_1=n$, is an $r$th power up to signs.
+For $r\mid n$, $n/r\ge d_0$, the test uses a partition into $2r$
+blocks for the monodromy of $A_1^2$. If a fundamental lower solution
+is known, one can apply that test to its pullback after removing the
+square factor of the new radicand, subject to those degree conditions.
+In the two-pole case this measures divisibility of the pulled-back
+generator modulo constants. Our criterion uses the substitution and
+the lower field directly, in arbitrary degree. For the related passage
+from blocks to a dihedral quotient in the Pell setting see
+\cite[Section 7]{BCZ}.
+
+The recognition of polynomials with cyclic or dihedral monodromy is
+classical. See Bilu \cite[Theorem 3.8]{Bi} for the dihedral case and
+Zieve and M\"uller \cite[Lemma 3.6]{R} for both cases. We include the
+branch count because the descent initially gives only a \emph{normal}
+cyclic group of translations in the monodromy of an outer factor.
+It is important here to allow composite orders.
+
+\section{Proof of Theorem~\ref{main}}\label{sec:proof}
+
+\subsection{Orders and a single valuation}
+For any place $Q$ of $F$ above $P_i$,
+\[
+ m\le m(-\ord_Q T)=-\ord_Q S=e(Q/P_i)\le [F:K]\le m .
+\]
+Consequently $[F:K]=m$, $K$ and $E$ are linearly disjoint over $k$,
+and there is a unique $Q_i$ above each $P_i$. These are the $d$
+simple poles of $T$. The free $\C[S]$-basis $1,T,\ldots,T^{m-1}$
+of $\C[T]$ remains independent over $K$. This embeds $A$ in $F$.
+
+For $0\ne u=\sum_{j=0}^{m-1}T^j u_j\in A$, $u_j\in A_0$, the
+nonzero terms have distinct orders modulo $m$ at each $Q_i$. With
+$\lambda_i=-\ord_{P_i}$ we obtain, for each $j$ with $u_j\ne0$,
+\begin{align*}
+ \deg_T N_{F/E}u
+ &=\sum_i\max_{u_l\ne0}\{l+m\lambda_i(u_l)\}\\
+ &\ge dj+m\deg_S N_{K/k}u_j\ge dj .
+\end{align*}
+Indeed the residue degrees are one, and both norms are nonzero
+polynomials by integrality. For a unit the left side is zero.
+Applying this also to the inverse gives $A^\times=A_0^\times$.
+Finite valuations give $B^\times\cap K=B_0^\times$, proving
+\eqref{seq}.
+
+For $v\in B^\times$, the pullback of the divisor of $N_{F/K}v$ equals
+$m\operatorname{div}(v)$ by total ramification and residue degree one
+at the poles. Thus $v^m/N_{F/K}v$ is constant and $v^m\in B_0^\times$.
+At any fixed pole $Q$ upstairs the map $[v]\mapsto\ord_Q(v)\bmod m$
+is well defined by total ramification. It is injective. Indeed,
+if $Q=Q_i$ and $m\mid\ord_Q v$, then
+$\ord_{P_i}(v^m)=\ord_Q v$ is divisible by $m$.
+The polynomial $X_1^m-v^m$ splits over the lower completion
+$\C((t))$ by extraction of a power series unit root. Hence $K(v)/K$ has local
+degree one there, which equals its global degree by total ramification.
+This proves cyclicity.
+
+For comparison, the basis expansion gives $A^\times\cap K=A_0^\times$.
+For $v\in A^\times$ the norm argument thus gives $v^m\in A_0^\times$
+independently of the degree bound. The finite \'etale cover extracting
+an $m$th root of this unit has a section on the original fiber product.
+Surjectivity on fundamental groups in \cite[Proposition 37]{Ko}
+makes the monodromy downstairs fix the same root. The resulting
+degree-one component gives a section downstairs as well, recovering
+the order assertion since the roots differ by constants.
+
+Suppose $q>1$ divides $h$ and choose a class $[v]$ of order $q$.
+Then $L=K(v)$ is the splitting field of $X_1^q-v^q$ over $K$.
+Its Galois group embeds in $\mu_q$ via $\sigma\mapsto\sigma(v)/v$.
+An image of order $t<q$ would fix $v^t$, contrary to
+$B^\times\cap K=B_0^\times$. Thus $L/K$ is cyclic of degree $q$.
+
+\subsection{Descent of the partition}
+Take a finite Galois closure $\Omega/k$ containing $F$ with group $G$.
+Let $G$ act by postcomposition on $\operatorname{Hom}_k(E,\Omega)$.
+On restriction to $J=\operatorname{Gal}(\Omega/K)$, disjointness
+identifies this set equivariantly with $\operatorname{Hom}_K(F,\Omega)$ since
+each embedding extends uniquely while fixing $K$. Thus $J$ acts
+transitively. Grouping the extensions by their restrictions to $L$
+gives $q$ blocks on which $J$ acts through the regular action of
+$\operatorname{Gal}(L/K)$. An inertia generator $\tau$ at infinity
+is an $m$-cycle since the polynomial map has a single totally ramified
+pole. It lies in the core $J_0=\bigcap_{\sigma\in G}\sigma J\sigma^{-1}$
+because $S$ has only simple poles in $K$. Indeed inertia acts
+trivially on all embeddings of $K$, whose stabilizers are exactly
+the conjugates of $J$. These inertia statements also follow by
+continuing local parameters, one cycle for each point with length
+its ramification index.
+
+Every $G$-translate of the partition is $J_0$-invariant, hence
+$\tau$-invariant. On $\Z/m$ under translations, the block of zero
+is a subgroup (translation by any member preserves it). There is
+only one such partition into $q$ blocks, namely the cosets of
+$q\Z/m\Z$ (compare Ritt \cite[pp.~55--56]{Ri}). Thus $G$ preserves the
+partition. Let $H$ stabilize the block of the inclusion $E\hookrightarrow\Omega$.
+It contains $\operatorname{Gal}(\Omega/E)$, and
+$H\cap J=\operatorname{Gal}(\Omega/L)$. Therefore
+$M=\Omega^H\subset E$, $[M:k]=q$, $KM=L$. By L\"uroth's theorem
+$M$ is rational. The sole point above infinity gives a coordinate
+$Z$ with one simple pole there. Consequently $Z$ is a polynomial in
+$T$ and $S=\Phi(Z)$ for a polynomial of degree $q$.
+
+The image of $J_0$ on blocks contains the $q$-cycle from $\tau$, so
+equals the translation image of $J$. Being normal in the image of
+$G$, it forces every block permutation from $G$ to be affine
+$x\mapsto ax+b$ on $\Z/q$, with $a$ a unit. Indeed conjugation sends
+translation by one to translation by some generator $a$.
+
+\subsection{Finite branch values of the outer factor}
+The action on blocks is the monodromy of $\Phi$, since its sheets
+are the embeddings of $M$.
+Choose a standard ordered system of loops based at one regular
+value, one around each finite branch value of $\Phi$, with product
+inverse to a loop about infinity. Their permutations therefore have
+product a generating translation, which we label $x\mapsto x+1$.
+The sum of their indices, with index $q$ minus the number of cycles, is
+$q-1$ by counting zeros of $\Phi'$. A permutation moving $r$ points
+has index at least $r/2$, with equality only for disjoint transpositions
+on those points.
+
+For odd $q$ each nonidentity affine permutation fixes at most $q/3$
+points by solving its linear fixed point congruence. For even $q$ at
+least one translation term is odd by reduction of the product modulo
+two, so that permutation has no fixed point. Each other nonidentity
+permutation fixes at most $q/2$ points. Three branch values would
+therefore cost at least $q$ in either case.
+
+One finite branch value forces a totally ramified fiber, so after
+translation $S=a+cZ^q$. This includes all cases with $q=2$.
+With two values the multipliers are $a,a^{-1}$ modulo $q$. Put
+$f=\gcd(a-1,q)$. Each permutation has zero or $f$ fixed points.
+If neither had a fixed point their indices would sum to at least $q$.
+Thus $f<q$, since for $f=q$ both would be nonidentity translations.
+For $f=1$ both fix exactly one point and the index bound is sharp
+for each. For $f>1$ a permutation having a fixed point reduces to
+the identity modulo $f$. The other reduces to translation by one,
+so its cycles have length divisible by $f$. Thus
+\[
+ q-1\ge q-q/f+(q-f)/2,\qquad (f-2)(q-f)\le0 .
+\]
+This forces $f=2$ and equality throughout. In either case both
+permutations are involutions. Each inverts their product under
+conjugation, hence has multiplier $-1$. They generate the dihedral
+group of order $2q$, since $q>2$ and finite loops generate monodromy.
+
+The inverse image in $G$ of the translation subgroup contains $J$
+and has index two. Its quadratic fixed field lies in $K$. Each
+finite branch loop maps to the nonidentity coset, whereas inertia
+at infinity maps to the identity coset. Thus the quadratic field
+ramifies exactly at the two finite values, written $b\pm c$.
+All other inertia groups act trivially on this quotient, even if
+they have nontrivial image elsewhere in $\Omega$. This quadratic field equals
+$k(\sqrt{s^2-1})$, $s=(S-b)/c$, since odd valuations determine
+square classes over $\C(S)$. In the two fibers there are altogether two unramified
+points and all other local degrees are two. Send the unramified
+points to $\pm1$ by changing the source coordinate. The polynomial
+$D=(\Phi-b)/c$ in that coordinate satisfies
+\[
+ D^2-1=(Z^2-1)(D')^2/q^2
+\]
+by matching zeros and leading terms. Differentiating gives
+$(Z^2-1)D''+ZD'-q^2D=0$. The operator has diagonal $j^2-q^2$ on
+monomials of degrees $0\le j\le q$, giving a one-dimensional kernel
+spanned by $T_q$, as follows also by differentiating its defining
+identity. The square identity fixes the scalar up to sign, absorbed
+into $c$.
+
+\subsection{Global conditions and constructions}
+In the power case $Z$ and $v$ generate $L/K$ and transform by
+faithful characters of $\operatorname{Gal}(L/K)$, since
+$Z^q=(S-a)/c$ and $v^q\in K$. Replacing $v$ by a power coprime to $q$ makes
+the characters equal, hence $g=Z/v\in K^\times$. Taking finite
+divisors of $S-a=cg^q v^q$ proves the condition, whose degrees give
+$q\mid d$. Conversely $Z/g$ has $q$th power in $B_0^\times$, so is
+a normalized unit by finite valuations. Its class has exact order $q$ because
+$[K(Z):K]=q$ by disjointness.
+
+In the Chebyshev case take $\eta^2=s^2-1$ in $K$, and put
+$R=T_q'(Z)/q$. Then
+\[
+ v=Z+\eta/R,\quad v^{-1}=Z-\eta/R,\qquad v^q=s+\eta.
+\]
+Indeed $\eta^2=(Z^2-1)R^2$, and the difference identity
+$(v^q-v^{-q})/(v-v^{-1})=R$ follows by differentiation.
+Both $s+\eta$ and its inverse $s-\eta$ are integral. This proves
+unit status even at zeros of $R$. Since $Z=(v+v^{-1})/2$ the degree
+argument again gives exact order $q$. The quadratic subfield forces
+$2\mid d$. This proves Theorem~\ref{main}.
+
+\section{Possible indices and examples}\label{sec:range}
+
+\subsection{Compatibility at different orders}
+The tests have a useful consistency check. If $h>1$, choose the
+outer polynomial of degree $h$ supplied above. The successful outer
+decompositions for divisors $q>1$ of $h$ come from this decomposition,
+up to an affine change of the inner coordinate. For the corresponding
+classical statements see \cite[Corollary 2.9, part (2.9.3), and Lemma 3.8]{R},
+allowing for the affine normalization of Chebyshev polynomials.
+For a fixed $a$ in the power test the auxiliary $g$ is determined
+only up to $B_0^\times$, since two such functions have the same
+finite divisor. For uniqueness of the decomposition, any degree
+$q$ outer factor gives the unique $q$-block partition preserved by
+inertia, so its intermediate field is unique. Two polynomial
+coordinates generating this field differ by a degree-one rational
+map fixing infinity. For a power use $Z^{h/q}$ as inner coordinate
+and replace $g$ by $g^{h/q}$. For a Chebyshev factor use
+$T_{h/q}(Z)$ and $T_q\circ T_{h/q}=T_h$. For $q>2$ the two types
+cannot coincide since their numbers of finite branch values differ.
+When $h$ is even in the Chebyshev case, the order-two test really is
+the power test, since for $s=T_h(Z)$ we have
+\[
+ S-(b-c)=2cT_{h/2}(Z)^2,\qquad
+ (s+\eta+1)^2=2(s+1)(s+\eta).
+\]
+Since $s+\eta$ is a finite unit, $g=s+\eta+1$ gives exactly the
+required finite divisor. No square root of $s+1$ in $K$ is required.
+
+\subsection{Varying the substitution}
+For $a\in\C$ set
+\[
+ D_a=\operatorname{div}_{\rm fin}(S-a),\qquad
+ g_a=\gcd_{Q\mid a}e(Q/a),\qquad
+ t_a=\ord_{\Pic(X^\circ)}[D_a/g_a].
+\]
+The last integer divides $g_a$ because $D_a$ is principal on
+$X^\circ$. Only finitely many $g_a$ differ from one.
+
+\begin{corollary}\label{range}
+For fixed $K/k$, let $P$ vary over all nonconstant polynomials.
+If $K$ contains a quadratic extension of $k$ branched at exactly
+two finite values and nowhere else, every positive integer occurs
+as $h$. Otherwise the possible $h$ are exactly
+\[
+ \bigcup_{a\in\C}\{q\ge1:q\mid g_a/t_a\}.
+\]
+In particular in the latter case $h\mid\gcd(d,m)$ for each $P$.
+\end{corollary}
+\begin{proof}
+Such a quadratic extension is $k(\sqrt{s^2-1})$ for an affine
+coordinate $s=(S-b)/c$. Take $P=b+cT_q(T)$ to obtain $h=q$
+for $q\ge3$, and use the preceding square identity for $q=2$.
+An affine $P$ gives $h=1$.
+
+In the absence of such a quadratic subfield only (P) is available
+for a nontrivial index.
+The divisor $D_a/q$ is integral precisely for $q\mid g_a$, and
+then it is principal on $X^\circ$ precisely for
+$t_a\mid g_a/q$. Apply this with $q=h$ if $h>1$. Conversely for
+any divisor $q>1$ of $g_a/t_a$, take $P=a+T^q$, so $q\mid h\mid q$.
+\end{proof}
+
+In (C) both $g_{b+c}$ and $g_{b-c}$ must be even, by taking
+valuations of $s^2-1$. Thus if every $g_a=1$, then $h=1$.
+On a rational curve $X$ the local requirements suffice for the lower-field
+conditions in both tests. A divisor can be made degree zero using a
+pole of $S$, and a rational function with even divisor is a square.
+The next examples show the role of positive genus.
+
+\begin{example}[Two failures of purely local tests]
+On $y^2=x^3-2$ take $S=1/(x-3)$. Its simple poles are
+$P_0=(3,5)$ and $-P_0$. The zero divisor is twice the origin $O$.
+For the substitution $S=T^2$ the local multiplicities qualify, but
+a function with finite divisor $O$ would give the principal divisor
+$O-aP_0-(1-a)(-P_0)$ for an integer $a$. The elliptic curve group
+law would force $(2a-1)P_0=O$. In fact $2P_0$ has $x$-coordinate
+$129/100$, so the Lutz--Nagell theorem \cite{P} excludes torsion.
+Thus $h=1$. In fact the difference of the two poles is nontorsion,
+so $B_0^\times=\C^\times$ and $v^m\in B_0^\times$ rules out any gain.
+
+On the same curve take two distinct finite branch values $b\pm c$
+of $S$ and use $P=b+cT_3(T)$. Both fibers are doubled. Yet the
+quadratic extension $K/k$ has four branch values (the three roots
+of $x^3=2$ and infinity in the $x$-coordinate). It cannot equal
+the field branched at only the selected two. They are the only
+possible critical values of this cubic, and $3\nmid d$. Again $h=1$.
+\end{example}
+
+\paragraph{Two examples with nontrivial gain.}
+Let $K=\C(x)$, $S=x^3/(x^3-1)$ and $P=T^6$. The lower extension
+is cyclic of degree three, with three simple poles of $S$.
+The function $g=x/(x-1)$ has finite divisor $[0]$, giving
+$h=3$ by (P) and Corollary~\ref{range}, since $d$ is odd. Directly,
+$(T^2/g)^3=S/g^3$ is a lower unit and $[K(T^2):K]=3$.
+A representative of a class of order two would have valuation
+congruent to three
+modulo six at each of the three poles by the injection above,
+contradicting the zero sum of the orders.
+
+Now take $K=k(\sqrt{S^2-1})$ and $P=T_6(T^2)$.
+At $T=0$ the fiber of $-1$ has local degree four, and at
+$T^2=\sqrt3/2$ it has local degree two, by
+$T_6(Z)+1=2T_3(Z)^2$. Thus the map is not Galois.
+Writing $Y^2=T^4-1$ gives $F=\C(T,Y)$, since the Chebyshev
+identity gives $\sqrt{S^2-1}=Y T_6'(T^2)/6$ with a suitable sign.
+The lower group modulo constants is generated by
+$S+\sqrt{S^2-1}=(T^2+Y)^6$, a Laurent coordinate downstairs.
+The double cover with four simple branch points has genus one.
+The unit $T^2+Y$ has orders $\pm2$ at the two poles of $T$,
+and order one would give a function of degree one on this curve.
+Thus it generates the upper unit group modulo constants and $h=6$.
+
+\subsection{Two boundary cases}
+
+\begin{example}[One simple pole does not suffice]
+Let $K=\C(X_1)$, $S=X_1^2+X_1^{-1}$,
+$A_0=\C[X_1,X_1^{-1}]$ and $P=T^2$. This is an order since
+$X_1^3-SX_1+1=0$ and $X_1^{-1}=S-X_1^2$. The simple pole at zero
+still gives $[F:K]=2$, but the pole at infinity is double. Now
+$(T-X_1)(T+X_1)=X_1^{-1}$ gives a unit of $A$.
+At the two branches $T\sim\pm X_1$ above $X_1=\infty$, the orders
+of $T-X_1$ are $2$ and $-1$. Functions in $K^\times$ have equal
+orders there. Thus no positive power of this unit descends.
+\end{example}
+
+\begin{example}[A nonsplit sequence]
+Write $K=\C(t)$, $S=(t+t^{-1})/2$ and
+$A_0=\C[S,S(t-t^{-1})]$. Its second generator has square
+$4S^2(S^2-1)$ and recovers $t$ over $k$. Then
+$B_0=\C[t,t^{-1}]$.
+Every element of $A_0$ has equal values at $t=i$ and $t=-i$,
+so its units have even exponent in $t$. Conversely
+$t^{\pm2}=2S^2-1\pm S(t-t^{-1})$ belong to $A_0$.
+For $P=T_2(T)$ write $T=(w+w^{-1})/2$ and $t=w^2$.
+Indeed $w=(t+1)/(2T)$, so $F=\C(w)$ and $B=\C[w,w^{-1}]$.
+The three groups in \eqref{seq} are cyclic of orders $2,4,2$,
+respectively. In particular \eqref{seq} need not split.
+\end{example}
+
+\section{Quadratic covers and a nodal pullback}\label{sec:node}
+
+Let $Y^2=D(S)$ with $D$ squarefree of degree $2g+2$, $g\ge1$.
+Take $A_0=B_0=\C[S,Y]$. Let $\delta=[P_2-P_1]$ have finite
+order $N$ in $\Pic^0(X)$. At a zero $a$ of $D$ let $Q_a$ be
+the ramification point and put $z_a=[Q_a-P_1]$. The divisor of
+$S-a$ gives $2z_a=\delta$.
+
+For a nodal affine curve with two points at infinity and unit rank
+one, Bertrand \cite[Proposition 1(iv) and Remark 1]{Be} identifies
+the unit index with the ratio of the orders in the generalized and
+ordinary Jacobians. The following calculation determines the index
+from a point on the \emph{lower} smooth curve. It applies in
+particular to the quartic model of Koll\'ar \cite[(28.5)]{Ko}.
+
+\begin{proposition}\label{node}
+For any $P$, the new difference at infinity has order $mN/h$,
+and $h=2$ exactly when $P-a=cZ^2$ for some zero $a$ of
+$D$ with $z_a\in\langle\delta\rangle$. Otherwise $h=1$.
+For $S=a+T^2$ with $D(a)=0$ the order of the new difference at
+infinity on the normalization is
+\[
+ N_{\rm new}=\ord(z_a)=2N/h .
+\]
+If $N$ is even no branch value qualifies. If $N$ is odd at most
+one qualifies, and for $g=1$ exactly one qualifies.
+\end{proposition}
+\begin{proof}
+The lower quadratic field has at least four branch values, excluding
+(C). In (P) necessarily $q=2$. Dividing the finite zero divisor
+by two requires a branch value $a$, and $[Q_a]$ can be completed
+to a principal divisor by adding multiples of $P_1,P_2$ exactly
+when $z_a\in\langle\delta\rangle$.
+
+On each smooth curve a unit modulo constants is determined by
+its order at one of the two points at infinity. The positive generator
+of the image is the order of their difference, when finite. The
+lower generator pulls back with order $mN$. By the definition of
+$h$, the new positive generator is therefore $mN/h$.
+
+For $P=a+T^2$ the point $T=Y=0$ is a node. Writing
+$D(S)=(S-a)D_1(S)$ gives the normalization
+$W^2=D_1(a+T^2)$, $W=Y/T$, with squarefree right-hand side.
+The units of the nodal order are all pullbacks by Theorem~\ref{main}.
+In this case the two orders being compared are $2N$ and $2N/h$.
+
+One can check the new order directly. Write $\pi$ for the normalized
+double cover and $R_i$ for the point over $P_i$. Since
+$\operatorname{div}(T)=\pi^*Q_a-R_1-R_2$, one has
+$\pi^*z_a=[R_2-R_1]$. Pullback is injective on $\Pic^0(X)$.
+Indeed if $\pi^*D'=\operatorname{div}(f)$, the involution sends
+$f$ to $\pm f$. The minus sign would give $f=T f_0$ for $f_0\in K$,
+of odd order at $R_1$, whereas the pullback has even order.
+Thus $f$ descends and $D'$ is principal. This proves
+$N_{\rm new}=\ord(z_a)$.
+
+In $\langle\delta\rangle$, the equation $2z=\delta$ is insoluble
+for even $N$ and has one solution for odd $N$. The classes $z_a$
+are distinct, since $X$ has no degree-one function. In genus one
+there are four such classes, exhausting the four halves of $\delta$.
+\end{proof}
+
+\paragraph{Tests with a nonconstant lower unit.}
+Let $V^2=1-U^3$ and $S=1/U$, so that $Y=S^2V$
+gives $Y^2=S(S^3-1)$. With origin $O$ at infinity in the
+$(U,V)$-model, the poles $P_\pm=(0,\pm1)$ are opposite points
+of exact order three by the divisors of $U$ and $V-1$ computed
+below. Thus $N=3$ and there is already a nonconstant lower unit.
+Above zero the point $O$ passes the test. Above one, $(1,0)$ has
+order two and fails it. Applying the same calculation after a
+translation gives $(h,N_{\rm new})=(2,3)$ for $T^2$ and $(1,6)$
+for $1+T^2$. The substitution $P=(1+T_3(T))/2$ has $h=1$ here. Both selected
+fibers are doubled, but the lower quadratic field has four branch
+values and $3\nmid d$.
+
+For a polynomial check, the lower unit $2S^3-1+2SY$ has norm one
+and pole order three. For $a=0$ it becomes $(T^3+W)^2$ with
+$W^2=T^6-1$. For $a=1$ we have
+\[
+ W^2=T^6+4T^4+6T^2+3=(T^3+2T)^2+2T^2+3.
+\]
+On either smooth sextic, a nonconstant unit $A_1+B_1W$ has pole
+order $\deg A_1=3+\deg B_1$ by its constant norm. Order three
+in the second example would make $B_1$ constant and the monic
+choice of $\pm A_1/B_1$ equal to $T^3+2T$ by coefficient comparison.
+The nonconstant remainder rules this out. Thus the least orders
+are three and six, since both divide six. For an even-order example
+take $D=(S+1)^4-1$. The unit $(S+1)^2+Y$ and positive genus give
+$N=2$, so $a=0$ gives $N_{\rm new}=4$.
+
+\section{Two cubic families}\label{sec:cubic}
+
+For odd $d$ there is no quadratic subfield over $k$, so $h$ divides
+$\gcd(d,m)$. When $d=3$, the only possible values of $h$ are $1,3$.
+For $h=1$ it suffices that no finite fiber be totally ramified,
+since then every $g_a=1$. A monic integral
+cubic generator with squarefree discriminant ensures this condition because
+total ramification forces all three values of the generator to agree
+in that fiber, and a triple root makes the discriminant vanish to
+order at least two, as seen from $-4p^3-27r^2$ for a depressed cubic
+$Z^3+pZ+r$ with $p,r$ both vanishing there.
+
+Here are two applications with different absolute indices. In each
+case let $f(Z)=1+Z(Z-x)(Z-y)$ with $x,y\in\C[S]$, let $\beta$ be
+a root and set $K=k(\beta)$ and $A_0=\C[S,\beta]$.
+Write $I(P)=[B^\times:A^\times]$ after $S=P(T)$, including degree
+one by the evident identification.
+
+\begin{theorem}\label{cubics}
+For every $P\in\C[T]\setminus\C$, the following choices give
+\[
+\begin{array}{lll}
+ x=S,& y=S^4/256+S/2,& I(P)=8,\\
+ x=1-S^2,& y=x-Q^4+2QR,& I(P)=2,
+\end{array}
+\]
+where in the second line $Q=\sqrt2\,U_{j-1}(S)$,
+$R=\sqrt2\,T_j(S)$ and $j\ge3$ is an integer.
+In both cases $h=1$ and $B^\times/A^\times$ is cyclic.
+Generators are $V-1$ in the elliptic model below and $w$ with
+$w^2=-\beta$ in the second family, respectively.
+\end{theorem}
+
+\subsection{The common order calculation}
+For the order-unit basis in this cubic setting see
+Ziegler \cite[Proposition 4]{Zi} and the alternative proof in
+\cite[Lemma 3]{Ch0}. We include a three-center version
+of the proof of Chen \cite[Lemmas 2.1--2.2 and Proposition 2.3]{Ch}
+to specify the lattice against which the normalization is measured.
+Put $a=\deg x$, $b=\deg y$, so
+$0<a<b$. At a center $c_i$ among $0,x,y$ substitute
+$Z=c_i+v/\Delta_i$ with $\Delta_i=\prod_{k\ne i}(c_i-c_k)$.
+This gives
+\[
+ 1+v\prod_{k\ne i}\left(1+\frac{v}{\Delta_i(c_i-c_k)}\right)=0.
+\]
+The reduction at infinity is $1+v$, giving three simple Laurent
+lifts $\beta_i$ with $\deg(\beta_i-c_i)=-\deg\Delta_i$ and
+$\deg(\beta_i-\beta_k)=\deg(c_i-c_k)$ for $i\ne k$. A rational root
+would be polynomial and all three of its differences from the
+centers would be constant units, which is impossible. Hence $f$
+is irreducible and $S$ has three simple poles in $K$.
+In the lattice of degree-zero divisors on the three points over
+infinity, using the first two orders as coordinates, the columns
+for $\beta,\beta-x$ form the matrix
+\[
+ M=\begin{pmatrix}a+b&-a\\-a&a+b\end{pmatrix}.
+\]
+They are a basis for the divisors of order units. Indeed the three
+natural units have order vectors the columns of the Laplacian $L$
+given by $L_{ik}=-w_{ik}$ for $i\ne k$ and $L_{ii}=\sum_k w_{ik}$,
+where $w_{ik}=\deg(c_i-c_k)$ for $i\ne k$ and $w_{ii}=0$.
+For the vector of Laurent degrees of an order unit write $-Lz$,
+possible because its norm is constant. Pin one coordinate to zero
+and choose an integral vector $p$ minimizing $(z-p)^tL(z-p)$
+on this slice. The form is positive definite there. Dividing by the
+corresponding product leaves degrees $v=-L(z-p)$ with
+$|v_i|\le\sum_k w_{ik}/2$, by varying one exponent by one
+and repinning by a constant shift.
+Represent the remaining unit by $H(\beta)$ with
+$H\in\C[S][Z]$, $\deg_Z H\le2$. Its quadratic coefficient is
+\[
+ \sum_i\frac{H(\beta_i)}{\prod_{k\ne i}(\beta_i-\beta_k)} .
+\]
+Every summand has Laurent degree $v_i-L_{ii}<0$. A polynomial
+of negative degree must vanish. For a linear representative, choose a negative coordinate $i$
+(or any $i$ if $v=0$) and a second index $k$ with $v_k<w_{ik}$.
+Such a $k$ exists since $\sum_{k\ne i}v_k=-v_i<\sum_{k\ne i}w_{ik}$.
+Two-point interpolation gives the same contradiction. Thus the
+remaining representative is in $\C[S]$ and its cube is a nonzero
+constant by the norm. Since $\det M=b(2a+b)>0$, the first two units are independent
+modulo constants. Their product with the third is $-1$, proving the
+basis assertion.
+
+\subsection{The first family}
+On the smooth elliptic curve $V^2=1-U^3$ take
+\[
+ S=4V/U,\qquad \beta=-(V-1)^2/U.
+\]
+Then $\beta-S=-(V+1)^2/U$, $\beta-y=-U^{-4}$, and
+$U^3+(S^2/16)U^2-1=0$. These identities and degree three identify
+$K=\C(U,V)$. The latter monic cubic has discriminant $S^6/1024-27$,
+which is squarefree. The points over infinity are $P_\pm=(0,\pm1)$
+and the origin $O$ at infinity of the elliptic curve. The divisors
+of $U$ and $V-1$ are $P_++P_--2O$ and $3P_+-3O$. Since a genus-one
+curve has no function of degree one, the subgroup of the degree-zero
+class group generated by $P_\pm-O$ has order three. The full lattice
+of principal divisors supported there thus has index three in the
+degree-zero lattice. The displayed matrix has determinant $24$.
+Consequently the absolute index is $24/3=8$. More explicitly,
+$U,V-1$ have divisor columns $(1,1),(3,0)$ and hence generate
+the full principal lattice. In this basis the order units have
+columns $(-1,2),(5,-2)$ by $(V-1)(V+1)=-U^3$. The first relation
+eliminates $U$ in the quotient, leaving $V-1$ of order eight.
+As $h=1$, the inclusion in \eqref{seq} is an isomorphism onto the
+middle term after every substitution.
+
+\subsection{The second family}
+Now $a=2$, $b=4j-4$. Since $R^2+xQ^2=2$, direct multiplication gives
+\[
+ g(Z)g(-Z)=f(-Z^2),\qquad
+ g(Z)=Z^3-Q^2Z^2+(x+QR)Z-1.
+\]
+Choosing $w$ with $w^2=-\beta$ and $g(w)=0$ gives $k(w)=K$ by
+degree, and $w$ is an integral unit. There is a short test for
+absence of total ramification. A triple root $\zeta$ of $g$ at a
+finite parameter would require
+\[
+ \zeta^3=1,\qquad Q^2=3\zeta,\qquad x+QR=3\zeta^2 .
+\]
+Eliminating $R$ gives $x^2+3\zeta^2x+3\zeta=0$. Thus $x$ and
+then $S$ at that parameter are algebraic integers. But
+$Q^2=2U_{j-1}(S)^2=3\zeta$ would make $3/2$ an algebraic
+integer, since $U_{j-1}\in\Z[S]$ and $\zeta$ is a unit. This proves invariance of the
+index without a squarefreeness calculation.
+
+\paragraph{Lifting a relation modulo a prime.}
+We compute the initial index. Put
+$\Lambda=A_0^\times/\C^\times$ and $\Gamma=B_0^\times/\C^\times$,
+written additively. Both inject by divisors into $\Z^2$, with
+$\Lambda$ represented by the matrix $M$. Thus
+$[\Gamma:\Lambda]\mid b(b+4)$. For every prime $p$ the map
+\[
+ (\Gamma/\Lambda)[p]\longrightarrow\Lambda/p\Lambda,\qquad
+ z+\Lambda\longmapsto pz+p\Lambda
+\]
+is injective since $\Gamma$ is torsion free. Its image lies in
+the kernel of the matrix modulo $p$. If an odd prime $p$ divides
+the index, this image is nonzero. The matrix is nonzero modulo $p$
+and singular, so the image is the entire kernel line. For any integral vector $e$ reducing to a generator of this line,
+choose $z$ with $pz=e+p\lambda$ in the order basis, $\lambda\in\Lambda$.
+Then $p(z-\lambda)=e$. Absorbing a constant into a $p$th root over
+$\C$ gives an actual root of the prescribed monomial.
+
+\paragraph{Odd primes dividing $b+4$.}
+Suppose an odd prime $p$ dividing the index divides $b+4$. The
+generator $(1,-1)$ therefore gives a unit $r$ in $B_0$ with
+$r^p=\beta/(\beta-x)$. On the branch near $y$ arrange
+$r\to1$ by a $p$th root of unity. Since $r^p-1=x/(\beta-x)$
+and $(r^p-1)/(r-1)\to p$, we have $\deg(r-1)=2-b$ there. On
+the other two branches $r$ has degrees $\pm(b+4)/p$. Hence
+$\deg N_{K/k}(r-1)=2-b+(b+4)/p\le(10-2b)/3<0$, impossible for a nonzero polynomial.
+
+\paragraph{Odd primes dividing $b$.}
+If an odd prime $p$ dividing the index divides $b$, take the kernel generator $(-1,-1)$. This gives
+$r^p=y-\beta$ since $\beta(\beta-x)=1/(y-\beta)$.
+Write $\ell=b/p$, a multiple of four. The three conjugates have
+degrees $\ell,\ell,-2\ell$ in center order. Choose $p$th roots
+of unity $\alpha,\gamma$ with $\alpha\gamma=1$ so the first two
+conjugates divided by these phases have the same leading term.
+Their leading ratio is a $p$th root of unity, and squaring on
+this group is bijective for odd $p$. The difference of the
+normalized $p$th powers has degree two. The complementary factor
+after division by the difference has leading coefficient $p$
+times the common leading coefficient to the power $p-1$. Hence
+\[
+ \deg(r_0/\alpha-r_1/\gamma)=2+\ell-b.
+\]
+Since $-1\notin\mu_p$, we have $\alpha+\gamma\ne0$.
+Put $v=\operatorname{Tr}(r)/(\alpha+\gamma)$, a polynomial of degree
+$\ell$, and $u=\max(2+\ell-b,-2\ell)$. Thus
+$r_0=\alpha v+O(S^u)$ and $r_1=\gamma v+O(S^u)$.
+As $u+\ell\le2-\ell<0$, the integral second elementary function
+differs from $v^2$ by a polynomial of negative degree and equals it.
+Since $r^p$ generates $K$, the minimal polynomial of $r$ is
+$Z(Z-\alpha v)(Z-\gamma v)-C$ with $C=N_{K/k}r\in\C^\times$.
+Equal phases would give $\ell+2u<0$ for
+an upper bound on the degree of the product at $r_0$.
+For distinct phases the equations at $r_0,r_1$ give
+\[
+ v^2(r_0/\alpha-v)\to\frac{C}{\alpha^2(\alpha-\gamma)},\qquad
+ v^2(r_1/\gamma-v)\to\frac{C}{\gamma^2(\gamma-\alpha)} .
+\]
+The limits differ since otherwise $\alpha/\gamma$ would have order
+four. Thus $2+\ell-b=-2\ell$, or $2=(p-3)\ell$, impossible since
+$4\mid\ell$.
+
+\paragraph{The remaining square test.}
+The original index is now a power of two. Since $w^2=-\beta$ and
+$\beta$ is a basis element modulo constants, adjoining $w$ enlarges
+the lattice by exactly two. If the enlarged lattice generated by
+$w,\beta-x$ is still proper, apply the same injection with $p=2$
+to this lattice. One of $w,w(\beta-x),\beta-x$ must be a square
+in $K$. On the branch near $x$ the orders of $w$ and $\beta-x$ are $-1$ and
+$b+2$ respectively, excluding the first two. Since $-1$ is a
+square, it remains to consider $v^2=x-\beta$. Write its minimal polynomial
+as $Z^3-d_2 Z^2+d_1 Z-\sigma$, with $\sigma=\pm1$.
+Its Laurent degrees $1,1-2j,2j-2$ give
+$\deg d_2=2j-2$ and $\deg d_1=2j-1$ by the unique leading terms
+in the trace and pair sum. Here $k(v)=K$ and $\sigma^2=f(x)=1$.
+Squaring conjugates gives
+\[
+ d_2^2-2d_1=x+Q^4-2QR,\qquad
+ d_1^2-2\sigma d_2=x(Q^4-2QR).
+\]
+The first equation gives $d_2=\epsilon Q^2+r$ with
+$\epsilon=\pm1$, $\deg r\le1$, by factoring $d_2^2-Q^4$.
+Writing $D=d_1/Q^2$ we obtain
+\[
+ D=\epsilon r+R/Q+(r^2-x)/(2Q^2),\qquad
+ D^2=x-2xR/Q^3+2\sigma d_2/Q^4.
+\]
+The last term of the first equation has degree at most $4-2j$.
+The two corrections to $x$ in the second have degrees at most
+$5-2j$ and $-2j+2$. These are negative already for $j=3$.
+Here $R/Q=S-1/(2S)+O(S^{-3})$ by $R^2+xQ^2=2$ and the leading
+coefficients. Hence $D=cS+d_0-1/(2S)+O(S^{-2})$ and
+$D^2=1-S^2+O(S^{-1})$. Comparing coefficients forces $c^2=-1$,
+$d_0=0$ and $-c=1$, a contradiction. The enlarged lattice is therefore $\Gamma$.
+The class of $w$ generates the quotient of order two and remains a
+generator by \eqref{seq}. This proves Theorem~\ref{cubics}.\hfill$\square$
+
+\subsection{Range of the Pell parametrization}
+More generally take $P\in\C[T]\setminus\C$, $x=1-P^2$ and polynomial solutions
+$R^2+xQ^2=2$ with $2\deg Q>\deg x$. In the quadratic domain
+$\C[T,D]/(D^2-P^2+1)$ (a square $P^2-1=H^2$ would force
+$P\pm H$ to be constants),
+a norm-one polynomial element $a+bD$ with $b\ne0$ satisfies
+$\deg a=\deg P+\deg b$. At the embedding $D\sim P$ one of the
+element and its inverse has positive degree at least $\deg P$.
+Since $P+D$ has degree $\deg P$, division by a suitable integral
+power leaves degree in $[0,\deg P)$, hence only $\pm1$.
+Apply this to $(R+QD)/\sqrt2$. Expanding powers gives the two
+Chebyshev polynomials in Theorem~\ref{cubics} up to signs with
+argument $P$ and $j$ the absolute value of the exponent.
+Here $\deg Q=(j-1)\deg P$, so $j\ge3$. Replacing $P$ by $-P$ if necessary
+changes the sign of $QR$ but leaves $x,Q^4$ fixed. Thus the second
+index applies throughout this parametrization. The assumption
+$x=1-P^2$ restricts this conclusion to the indicated family.
+We make no estimate for exceptional scalings of general Pell data.
+
+\paragraph{Use of AI tools.}
+The manuscript was primarily generated and prepared with AI assistance.
+Independent human verification of the mathematical arguments is not claimed.
+\begin{thebibliography}{10}\raggedright
+\bibitem{BCZ} F. Barroero, L. Capuano and U. Zannier,
+\href{https://doi.org/10.1017/fms.2022.77}{Betti maps, Pell equations
+in polynomials and almost-Belyi maps},
+\emph{Forum Math. Sigma} 10 (2022), e84, 1--23.
+\bibitem{Be} D. Bertrand,
+\href{https://doi.org/10.5802/jtnb.909}{Generalized jacobians and Pellian polynomials},
+\emph{J. Th\'eor. Nombres Bordeaux} 27 (2015), 439--461.
+\bibitem{Bi} Y. Bilu,
+\href{https://doi.org/10.4064/aa-90-4-341-355}{Quadratic factors of $f(x)-g(y)$},
+\emph{Acta Arith.} 90 (1999), 341--355.
+\bibitem{Ch0} P. Chen,
+A proof of Ziegler's
+conjecture on cubic Thue equations over $\C[T]$,
+preprint, \href{https://aixiv.online/pdf/2612.08216v1}{aiXiv:2612.08216v1} (2026).
+\bibitem{Ch} P. Chen,
+Split Thue equations with
+strictly increasing degrees and a diameter criterion for units,
+preprint, \href{https://aixiv.online/html/2612.10221v1}{aiXiv:2612.10221v1} (2026).
+\bibitem{Ko} J. Koll\'ar,
+\href{https://doi.org/10.1007/s10474-019-01008-2}{Pell surfaces},
+\emph{Acta Math. Hungar.} 160 (2020), 478--518.
+\bibitem{P} B. Poonen,
+\href{https://math.mit.edu/~poonen/papers/elliptic.pdf}{Elliptic curves},
+lecture notes, Section 6.6, p.~11 (accessed 29 December 2026).
+\bibitem{Ri} J. F. Ritt,
+\href{https://doi.org/10.2307/1988911}{Prime and composite polynomials},
+\emph{Trans. Amer. Math. Soc.} 23 (1922), 51--66.
+\bibitem{Zi} V. Ziegler,
+\href{https://doi.org/10.5802/jtnb.587}{Thomas' conjecture over function fields},
+\emph{J. Th\'eor. Nombres Bordeaux} 19 (2007), 289--309.
+\bibitem{R} M. E. Zieve and P. M\"uller,
+\href{https://arxiv.org/abs/0807.3578}{On Ritt's polynomial decomposition theorems},
+preprint, arXiv:0807.3578 (2008).
+\end{thebibliography}
+\end{document}
